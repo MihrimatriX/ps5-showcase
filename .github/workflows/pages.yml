@@ -1,6 +1,6 @@
 # Publishes the single-file build (preview/index.html) to GitHub Pages. Pages has no server for /api/games or
 # /api/movies, so the stores search snapshots of IGDB and TMDB (preview/store.json, preview/movies.json) taken here,
-# refreshed daily along with the Movies tab. Needs the CLIENT_ID, CLIENT_SECRET and TMDB_TOKEN repository secrets
+# refreshed daily along with the games and movies built into the page. Needs the CLIENT_ID, CLIENT_SECRET and TMDB_TOKEN repository secrets
 # (Settings → Secrets and variables → Actions).
 name: Pages
 
@@ -34,9 +34,30 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Fresh movies for the Movies tab before the page is built; the snapshots go next to the built page.
-      # A missing secret or an IGDB/TMDB outage must not take the site down: the page still deploys, just without
-      # fresh data (the step shows as failed in the run).
+      # A run without the secrets still succeeds, so say out loud what the site will be missing.
+      - name: Check the IGDB and TMDB secrets
+        env:
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+        run: |
+          if [ -z "$CLIENT_ID" ] || [ -z "$CLIENT_SECRET" ]; then
+            echo "::warning title=No IGDB secrets::CLIENT_ID and CLIENT_SECRET are not both set: the store can't search beyond the built-in games. Add them under Settings > Secrets and variables > Actions."
+          fi
+          if [ -z "$TMDB_TOKEN" ]; then
+            echo "::warning title=No TMDB secret::TMDB_TOKEN is not set: the site has no fresh movies. Add it under Settings > Secrets and variables > Actions."
+          fi
+      # Fresh games and movies before the page is built; the snapshots go next to the built page.
+      # A missing secret or an IGDB/TMDB outage must not take the site down: the page still deploys with the committed
+      # src/content/games.ts and src/content/movies.ts (the step shows as failed in the run).
+      - run: npm run sync:games
+        continue-on-error: true
+        env:
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+      # Logos and wide pictures for games that are new since the last commit; Steam needs no key.
+      - run: npm run sync:art
+        continue-on-error: true
       - run: npm run sync:movies
         continue-on-error: true
         env:

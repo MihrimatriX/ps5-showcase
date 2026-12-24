@@ -1,203 +1,150 @@
-# AFU · Console
+# PS5 Console
 
-Tarayıcıda çalışan bir oyun konsolu arayüzü. Gerçek PS5 oyunları (IGDB), çalışan bir demo mağaza, kupalar, kontrol merkezi,
-ayarlar ve arama; hepsi gerçekten çalışıyor. "İşe alım" kullanıcısı ise CV'yi ve GitHub projelerimi görür.
-Klavye, fare, dokunmatik ekran ve oyun kumandasıyla (DualSense, Xbox ve diğerleri) gezilir.
+Tarayıcıda çalışan bir oyun konsolu arayüzü. Açılıştan dinlenme moduna kadar konsolun akışını taklit eder: oyun satın alırsın,
+indirirsin, başlatırsın, askıya alırsın, ekran görüntüsü alırsın, kupa kazanırsın. İçinde gerçekten oynanan bir oyun da var:
+**Lumen Rush**. Klavye, fare, dokunmatik ekran ve oyun kumandasıyla (DualSense, Xbox ve diğerleri) kullanılır.
 
-Next.js + TypeScript, iki dilli (TR/EN). Projede tek bir ses, logo veya ikon dosyası yok: sesler ve müzik Web Audio ile
-tarayıcıda sentezleniyor; oyun görselleri IGDB'den, depo kartları GitHub'dan geliyor.
+Next.js + TypeScript, iki dilli (TR/EN), arayüz kütüphanesi yok. Sesler ve müzik Web Audio ile tarayıcıda üretilir. Oyun
+bilgileri ve kutu görselleri IGDB'den, oyun logoları ile geniş görseller Steam ve Wikimedia Commons'tan, filmler TMDB'den gelir.
 
-![Ana ekran: oyun kutucukları, seçili oyunun görseli, künyesi ve Oyna düğmesi](docs/images/03-home.jpg)
+> Hayran yapımı bir demodur; Sony Interactive Entertainment ile bağlantısı yoktur. Fiyatlar temsilidir, ödeme alınmaz.
+> Arkadaş listesi kurgudur. Oyun adları, logoları ve görselleri hak sahiplerine aittir; kaynağından gösterilir,
+> depoda yalnızca aşağıdaki ekran görüntülerinde yer alır.
 
-## Öne çıkanlar
+![Ana ekran: oyun kutucukları, seçili oyunun görseli, logosu, Oyna düğmesi ve kupa ilerlemesi](docs/images/03-home.jpg)
 
-- **Konsol akışı:** açılış animasyonu → "Kumandayı kim kullanıyor?" → ana ekran. Dinlenme modu, kapatma ve yeniden başlatma dahil.
-- **Gerçek oyunlar:** kapaklar, arka plan görselleri, ekran görüntüleri, tür, puan, geliştirici ve yayıncı IGDB'den gelir.
-- **Ana ekran:** Oyunlar / Medya sekmeleri, büyüyen seçili kutucuk, arka planda yumuşakça değişen görsel. Seçili oyunun
-  türü, yılı, puanı, kısa tanıtımı ve künyesi (geliştirici, çıkış tarihi, yayıncı, oyun modları); aşağıda Aktiviteler kartları.
-  Kutucuk birkaç saniye seçili kalınca oyunun fragmanı arka planda sessizce oynar (oyun sayfasında da).
-- **PlayStation Store:** vitrin; ad, tür, etiket ya da stüdyoya göre arama, tür filtreleri, kendiliğinden dönen öne çıkanlar
-  bandı, en yüksek puanlılar ve yakında çıkacaklar. Satın alma onay penceresiyle çalışır,
-  alınan oyun kütüphaneye eklenir. Demo: ödeme bilgisi istenmez, fiyatlar temsilidir.
-- **Oyun sayfası:** fragman (konsolun içinde, sesli oynatıcıda), PlayStation Store bağlantısı, aktiviteler, hakkında, etiketler ve galeri.
-- **Kontrol merkezi:** konsoldaki simge çubuğu (Ana ekran, Değiştirici, Bildirimler, İletişim, Müzik, Erişilebilirlik, Ses, Güç) ve her simgenin üstünde açılan kart.
-- **Ayarlar uygulaması:** kategori listesi, solda bölümler, sağda ayarlar. Anahtarlar, kaydırıcılar, seçim listeleri ve onay pencereleri.
-- **Arama:** tam ekran arama, sonuç satırları ve kumandayla kullanılan ekran klavyesi. Mağazadaki oyunları da bulur.
-- **Kupalar:** ziyaretçinin gezerken kazandığı 10 konsol kupası (açılır bildirim ve kupa sesiyle).
-- **İşe alım profili:** yalnızca "İşe alım" kullanıcısında; GitHub profil fotoğrafı, hakkımda, teknolojiler ve GitHub projeleri.
-- **Müzik:** sentezlenen arka plan parçaları; seçili oyunun kutucuğunda o oyuna özel bir tema çalar.
-- **Kumanda:** Gamepad API ile yön tuşları, çubuklar, L1/R1, Options, Create ve PS tuşu; destekleyen kumandalarda titreşim.
-- **Oluştur menüsü:** bağlantıyı kopyala, paylaş (Web Share), tam ekran.
-- **Telefon düzeni:** dikey ekranda kendine özgü yerleşim, kaydırma hareketleri ve alt sayfa (bottom sheet) kontrol merkezi.
+## Neler var
+
+- **Oyun döngüsü:** satın al → indir (duraklat, sıraya al, iptal et) → oyna → askıya al ya da kapat. Yer dolunca depolamadan oyun silinir.
+- **Lumen Rush:** konsolla gelen, tuval üzerinde çizilen tünel oyunu. Rekor, sıralama ve kendi kupaları var; oynarken video kaydedilir.
+- **Diğer oyunlar:** kendi görselleriyle bir başlık ekranı ve gezinti açar. Oyunların kendisi burada çalışmaz.
+- **Ana ekran:** her oyunun kendi logosu ve temiz görseli; aşağı inince aktiviteler, kupalar ve ekran görüntüleri. Kütüphane karosu yüklü oyunları orada gösterir.
+- **PlayStation Store ve Film Mağazası:** En yeniler, Koleksiyonlar ve türe göre Göz at sekmeleri, istek listesi, demo satın alma. Yazmaya başlayınca arama açılır.
+- **Filmler ve Medya:** TMDB filmleri, fragmanlar, medya galerisi ve müzik çalar.
+- **Yakalamalar:** ekran görüntüsü ve video klip. Yalnızca bu cihazda (IndexedDB) saklanır; indirilebilir ve paylaşılabilir.
+- **Oyuncular:** birden çok oyuncu; her birinin adı, resmi, kupaları, oynama süresi ve rekorları ayrı.
+- **Game Base:** kurgu arkadaşlar, hazır yanıtlı sohbet, arkadaş profilleri.
+- **Kontrol merkezi:** değiştirici, bildirimler, indirmeler, müzik, ses, aksesuarlar, erişilebilirlik, güç ve daha fazlası.
+- **Kupalar:** 16 konsol kupası, 8 Lumen Rush kupası ve başlattığın her oyun için 5 kupa; seviye ve bildirimlerle.
+- **Telefon düzeni:** dikey ekranda kendi yerleşimi, kaydırma hareketleri ve alttan açılan kontrol merkezi.
 
 ## Ekranlar
 
 | | |
 | --- | --- |
 | ![Açılış ekranı](docs/images/01-boot.jpg) | ![Kullanıcı seçimi](docs/images/02-users.jpg) |
-| **Açılış.** Bir tuşa basınca güç açılma sesi ve ışık patlaması. | **Kullanıcı seçimi.** İşe alım doğrudan profile ve GitHub projelerine gider. |
-| ![Ana ekran](docs/images/03-home.jpg) | ![Aktiviteler](docs/images/04-home-activities.jpg) |
-| **Ana ekran.** Seçili oyunun türü, puanı, tanıtımı ve künyesi. | **Aktiviteler.** Çıkış tarihi, yayıncı, oyun modları ve puan; arkada ekran görüntüleri. |
-| ![PlayStation Store](docs/images/06-store.jpg) | ![Satın alma](docs/images/08-checkout.jpg) |
-| **PlayStation Store.** En yüksek puanlılar ve yakında çıkacaklar. | **Satın alma.** Demo onay penceresi; ödeme bilgisi istenmez. |
-| ![Oyun sayfası](docs/images/07-game-hub.jpg) | ![Kontrol merkezi](docs/images/09-control-center.jpg) |
-| **Oyun sayfası.** Satın al, fragman ve PlayStation Store bağlantısı. | **Kontrol merkezi.** Güç kartı açıkken; bildirimler ve müzik kartı. |
-| ![Oyun Kütüphanesi](docs/images/10-library.jpg) | ![Arama](docs/images/11-search.jpg) |
-| **Oyun Kütüphanesi.** Sahip olunan oyunlar. | **Arama.** Ekran klavyesi; mağazadaki oyunları da bulur. |
-| ![Kupalar](docs/images/12-trophies.jpg) | ![Medya](docs/images/05-home-media.jpg) |
-| **Kupalar.** Gezdikçe kazanılan konsol kupaları. | **Medya.** Instagram, GitHub, LinkedIn, e-posta ve web sitesi. |
-| ![Ayarlar](docs/images/13-settings.jpg) | ![Depolama](docs/images/14-settings-storage.jpg) |
-| **Ayarlar.** Dokuz kategori, hepsi çalışıyor. | **Depolama.** Yüklü oyunlar ve kapladıkları yer. |
-| ![Profil](docs/images/16-profile.jpg) | ![GitHub projeleri](docs/images/17-profile-github.jpg) |
-| **Profil (İşe alım).** Hakkımda ve teknolojiler, GitHub profilinden. | **GitHub projeleri.** Herkese açık depolar, kart görselleriyle. |
-| ![Kumanda testi](docs/images/15-settings-controller.jpg) | ![Telefon](docs/images/18-mobile.jpg) |
-| **Aksesuarlar.** Canlı kumanda şeması; basılan tuşlar yanar. | **Telefonda.** Ana ekran, mağaza ve alt sayfa kontrol merkezi. |
+| **Açılış** | **Kullanıcı seçimi.** Oyuncu eklenebilir; misafirin kaydı tutulmaz. |
+| ![Lumen Rush](docs/images/17-lumen-rush.jpg) | ![Aktiviteler](docs/images/04-home-activities.jpg) |
+| **Lumen Rush.** Işığı topla, kayalardan kaç. | **Aktiviteler.** Seçili oyunun kartları; altında kupalar ve görüntüler. |
+| ![PlayStation Store](docs/images/06-store.jpg) | ![Oyun sayfası](docs/images/07-game-hub.jpg) |
+| **PlayStation Store** | **Oyun sayfası.** Satın al, istek listesi, fragman. |
+| ![Satın alma](docs/images/08-checkout.jpg) | ![İndirmeler](docs/images/20-downloads.jpg) |
+| **Satın alma.** Demo; ödeme bilgisi istenmez. | **İndirmeler.** Duraklatma, sıra ve boş alan. |
+| ![Kontrol merkezi](docs/images/09-control-center.jpg) | ![Oyun Kütüphanesi](docs/images/10-library.jpg) |
+| **Kontrol merkezi** | **Oyun Kütüphanesi.** Yüklü olanlar ve tüm koleksiyon. |
+| ![Arama](docs/images/11-search.jpg) | ![Medya](docs/images/05-home-media.jpg) |
+| **Arama.** Kumandayla yazılan ekran klavyesi. | **Medya.** Müzik, galeri ve fragmanlar. |
+| ![Kupalar](docs/images/12-trophies.jpg) | ![Profil](docs/images/16-profile.jpg) |
+| **Kupalar** | **Oyuncu profili** |
+| ![Kupa seti](docs/images/22-trophy-set.jpg) | ![Hoş geldin sayfası](docs/images/21-welcome.jpg) |
+| **Kupa seti.** Kazanılanlar tarihiyle, kalanlar kilitli. | **Hoş geldin.** Depolama, pil, kupa ve arkadaş kutuları. |
+| ![Game Base](docs/images/19-game-base.jpg) | ![Ayarlar](docs/images/13-settings.jpg) |
+| **Game Base** | **Ayarlar.** On iki kategori. |
+| ![Depolama](docs/images/14-settings-storage.jpg) | ![Kumanda](docs/images/15-settings-controller.jpg) |
+| **Depolama** | **Aksesuarlar.** Basılan tuşlar şemada yanar. |
 
-## Konsoldaki karşılıkları
-
-| Konsolda | Burada |
-| --- | --- |
-| Açılış ve "Kumandayı kim kullanıyor?" | Misafir ve Sahip konsolu görür; İşe alım doğrudan profile gider |
-| Oyunlar sırası | PlayStation Store, sahip olunan oyunlar (son alınan başta), Kupalar, Oyun Kütüphanesi |
-| Oyun sayfası | Satın al / fragman / PlayStation Store, aktiviteler, hakkında, etiketler, galeri |
-| PlayStation Store | IGDB'nin en yüksek puanlı ve en çok beklenen PS5 oyunları, demo satın alma |
-| Keşfet / Profil | Yalnızca İşe alım: hakkımda, teknolojiler, GitHub projeleri |
-| Kupalar | Ziyaretçinin gezerken kazandığı konsol kupaları |
-| Oyun Kütüphanesi | Sahip olunan oyunlar, duruma göre filtreli |
-| Medya | Instagram, GitHub, LinkedIn, e-posta ve web sitesi |
-| Kontrol merkezi | Son açılan oyunlar, bildirimler, iletişim, müzik, erişilebilirlik, ses, güç |
-| Ayarlar | Erişilebilirlik, ses, ekran, bildirimler, kullanıcılar, sistem, depolama, ağ, aksesuarlar |
-| Arama | Oyunlar ve bağlantılar arasında arama |
-| Oluştur (Create) tuşu | Bağlantıyı kopyala, paylaş, tam ekran |
+![Telefonda ana ekran, mağaza ve oyuncu profili](docs/images/18-mobile.jpg)
 
 ## Kontroller
 
 | | Klavye | Kumanda | Dokunmatik |
 | --- | --- | --- | --- |
 | Gezin | Oklar / WASD | Yön tuşları, sol çubuk | Kaydır |
-| Seç | Enter / Boşluk | ✕ | Dokun (seçili karoya tekrar dokun) |
+| Seç | Enter / Boşluk | ✕ | Dokun (seçili kutucuğa tekrar dokun) |
 | Geri | Esc / Backspace | ○ | Sol üstteki geri oku |
 | Kontrol merkezi | P | PS tuşu | Alttaki yuvarlak düğme |
-| Seçenekler (oyunun … menüsü) | M | Options | `…` düğmesi |
+| Doğrudan ana ekran | P'yi basılı tut | PS'i basılı tut | Kontrol merkezi → Ana ekran |
+| Seçenekler | M | Options | `…` düğmesi |
 | Oluştur menüsü | C | Create | |
 | Önceki / sonraki sekme | Q / E | L1 / R1 | Sekmeye dokun |
 | Ara (ana ekranda) | T | △ | Üstteki büyüteç |
 
-PS tuşunu tarayıcıya iletmeyen kumandalarda (ör. bazı Xbox kumandaları) Options tuşu, kendi menüsü olmayan ekranlarda
-kontrol merkezini açar. Fareyle tekerlek de çalışır: ana ekranda aşağı/yukarı kaydırma kartlara iner, yatay kaydırma (veya Shift + tekerlek)
-kutucuklar arasında gezer. Ayarlar → Aksesuarlar → Klavye sayfasında aynı tablo konsolun içinde de var.
-
-## Ayarlar
-
-Ayarlar tarayıcıda (`localStorage`) saklanır ve bir sonraki ziyarette geri gelir.
-
-| Kategori | Neler var |
-| --- | --- |
-| Erişilebilirlik | Yazı boyutu (tüm arayüzü büyütür), yüksek kontrast, hareketi azalt, kumanda titreşimi |
-| Ses | Ana ses seviyesi, ses efektleri, sesi test et, arka plan müziği, parça seçimi, oyun temaları |
-| Ekran ve görüntü | Sistem teması (Kozmik, Kuzey ışığı, Kor, Gece), fragmanları otomatik oynat, dalga arka planı, tam ekran, 12/24 saat |
-| Bildirimler | Açılır bildirimler, bildirim geçmişini temizle |
-| Kullanıcılar ve hesaplar | Kullanıcı değiştir, konsol kupalarını sıfırla |
-| Sistem | Dil, belirli bir süre sonra ekranı karart, sistem bilgisi, varsayılan ayarlara dön |
-| Depolama | Projelerin "yüklü oyun" boyutları ve kayıtlı verilerin kapladığı yer |
-| Ağ | Bağlantı durumu, gecikme ölçen internet testi, bağlantı türü |
-| Aksesuarlar | Canlı kumanda şeması, titreşim testi, klavye/kumanda tuş tablosu |
-
-## Veri kaynakları
-
-| Dosya | Kaynak | Güncelleme |
-| --- | --- | --- |
-| `content/games.ts` | IGDB: sahip olunan oyunlar, mağaza kataloğu (en yüksek puanlılar ve yakında çıkacaklar) | `npm run sync:games` |
-| `content/movies.ts` | TMDB: Filmler sekmesi, sahip olunan filmler ve film mağazası (en yüksek puanlılar ve yakında vizyona girecekler) | `npm run sync:movies` |
-| `content/github.ts` | GitHub'daki herkese açık depolar (fork ve arşivler hariç) | `npm run sync:github` |
-| `content/portfolio.ts` | CV, medya, sosyal bağlantılar | Elle |
-
-Her iki dosya da üretilir ve tip denetiminden geçer; elle düzenlenmez. Anahtarlar `.env.local` içindedir ve git'e girmez:
-
-```bash
-CLIENT_ID=...       # dev.twitch.tv/console üzerinden bir uygulama (IGDB, Twitch kimliğiyle çalışır)
-CLIENT_SECRET=...
-GITHUB_TOKEN=...    # isteğe bağlı; yalnızca saatlik 60 istek sınırını kaldırır
-TMDB_TOKEN=...      # themoviedb.org/settings/api → "API Read Access Token"
-```
-
-Sahip olunan oyunları değiştirmek için `scripts/sync-igdb.mjs` içindeki `TITLES` listesini düzenleyip senkronu çalıştır.
-
-**Canlı arama:** mağaza ve arama, katalogda olmayan oyunları `/api/games?q=` üzerinden IGDB'de arar (PS5 ve PS4; remake,
-remaster ve port'lar dahil). Bu rota sunucuda çalışır, anahtarlar tarayıcıya gitmez. Yayına alırken (ör. Vercel) `CLIENT_ID` ve
-`CLIENT_SECRET` ortam değişkenlerini orada da tanımla. Sunucusu olmayan GitHub Pages sürümü ise IGDB'nin anlık görüntüsünde
-arar: `npm run sync:store` en çok puanlanan 3000 PS5/PS4 oyununu `preview/store.json`'a yazar; Pages workflow'u bunu her
-deploy'da ve her gün yeniler (repo'nun Actions secret'larına `CLIENT_ID` ve `CLIENT_SECRET` eklenmeli).
-IGDB erişimi ve oyun eşlemesi `lib/igdb.ts` içinde; senkron betiği ve rota aynı kodu kullanır.
-Arayüzde gösterilen veriler IGDB'den gelir ("Powered by IGDB.com", Ayarlar → Sistem).
-
-**Filmler:** Filmler sekmesi oyunlarla aynı yapıyı kullanır: film mağazası, sahip olunan filmler, film kütüphanesi ve film
-sayfası (fragman, yönetmen, oyuncular, Türkçe özet). Filmler `kind: "movie"` alanlı birer `Project`'tir; TMDB erişimi ve
-eşleme `lib/tmdb.ts` içinde, canlı arama `/api/movies?q=` rotasında. Sahip olunan filmler `scripts/sync-tmdb.mjs` içindeki
-`TITLES` listesinden gelir. Ayarlar → Sistem'de TMDB'nin istediği atıf satırı bulunur.
-
-**Demo mağaza:** fiyatlar temsilidir (IGDB fiyat vermez; çıkış tarihine göre 29,99 / 49,99 / 69,99 $), ödeme bilgisi
-hiç istenmez. Satın alınan oyunlar bu tarayıcıda saklanır ve ana ekranın başına, kütüphaneye ve depolamaya eklenir.
-
-**Kullanıcılar:** CV, sertifikalar ve CV bağlantısı yalnızca "İşe alım" kullanıcısında görünür. Misafir ve Sahip bir oyun
-konsolu görür.
-
-## İçeriği değiştirmek
-
-Elle düzenlenen tek dosya `content/portfolio.ts`:
-
-- `profile`: İşe alım profili. `experience`, `education`, `languages` ve `achievements` boş bırakılırsa bölümleri hiç
-  görünmez; `level` ve `cvUrl` verilmezse seviye çubuğu ve "CV'yi indir" düğmesi gizlenir. Yalnızca gerçek bilgi gir.
-- `media`: yazılar ve konuşmalar (şu an boş). `socials`: Medya sekmesindeki ve kontrol merkezindeki bağlantılar.
-
-Oyunlar ve GitHub projeleri bu dosyada değil; senkron betikleriyle üretilir (yukarıdaki "Veri kaynakları").
+PS tuşunu tarayıcıya iletmeyen kumandalarda Options, kendi menüsü olmayan ekranlarda kontrol merkezini açar.
 
 ## Çalıştırma
 
 ```bash
-cd ps5-showcase
 npm install
-npm run dev        # http://localhost:3100
+npm run dev          # http://localhost:3100
 npm run typecheck
 npm run build
-npm run preview    # preview/index.html: kurulum gerektirmeyen tek dosyalık sürüm
-npm run sync:games  # IGDB'den oyunları ve mağazayı yenile
-npm run sync:movies # TMDB'den filmleri ve film mağazasını yenile
-npm run sync:store  # Pages için mağaza anlık görüntüleri (preview/store.json, preview/movies.json)
-npm run sync:github # GitHub depolarını yenile
+npm run preview      # preview/index.html: sunucu gerektirmeyen tek dosyalık sürüm (GitHub Pages bunu yayınlar)
 ```
 
-`preview/index.html` tarayıcıda doğrudan açılabilir; içeriği değiştirdikten sonra `npm run preview` ile yenile.
+## Oyun ve film verisi
 
-Bu klasör kökteki blogdan bağımsızdır. Vercel'de ayrı bir proje olarak yayınlamak için "Root Directory" olarak `ps5-showcase` seçilir.
+Depodaki `src/content/games.ts` IGDB'den alınmış oyunlarla gelir, yani konsol anahtarsız da çalışır. Filmler, güncel liste ve
+katalog dışında arama için anahtar gerekir:
+
+| Anahtar | Nereden | Ne sağlar |
+| --- | --- | --- |
+| `CLIENT_ID`, `CLIENT_SECRET` | [dev.twitch.tv/console/apps](https://dev.twitch.tv/console/apps) üzerinde bir uygulama (IGDB, Twitch kimliğiyle çalışır) | Güncel oyunlar, PS4/PS5 kataloğunda arama |
+| `TMDB_TOKEN` | [themoviedb.org/settings/api](https://www.themoviedb.org/settings/api) → "API Read Access Token" (uzun olan) | Filmler sekmesi, Film Mağazası, film araması |
+
+### Kendi bilgisayarında
+
+`.env.example` dosyasını `.env.local` adıyla kopyalayıp doldur, sonra:
+
+```bash
+npm run sync:games   # src/content/games.ts
+npm run sync:art     # src/content/art.ts: yeni oyunların logosu ve geniş görseli (Steam, anahtar istemez)
+npm run sync:movies  # src/content/movies.ts
+npm run sync:store   # preview/store.json ve preview/movies.json (Pages araması)
+```
+
+`sync:art` yalnızca dosyada olmayan oyunları arar; elle seçtiğin görselleri ve kırpma ayarlarını değiştirmez.
+`.env.local` git'e girmez. Kütüphanede baştan bulunan oyunları ve filmleri `scripts/sync-igdb.mjs` ile `scripts/sync-tmdb.mjs`
+içindeki `TITLES` listeleri belirler.
+
+### GitHub Pages'te
+
+Pages'te sunucu yoktur ve sayfaya konan her anahtarı herkes görebilir. Bu yüzden veri tarayıcıda değil, yayın sırasında çekilir:
+workflow oyunları, logolarını ve filmleri indirir, sayfayı derler, aramanın kullandığı `store.json` ve `movies.json` dosyalarını yanına koyar.
+Anahtarlar yalnızca GitHub Actions'ta kalır.
+
+1. Depoda **Settings → Secrets and variables → Actions → New repository secret** ile `CLIENT_ID`, `CLIENT_SECRET` ve
+   `TMDB_TOKEN` adlı üç secret ekle.
+2. **Actions → Pages → Run workflow** ile yayını başlat. Sonrasında her push'ta ve her gün 04.00'te (UTC) kendiliğinden yenilenir.
+
+Secret eksikse site yine yayınlanır, ama çalışmanın özetinde bir uyarı çıkar. IGDB ya da TMDB yanıt vermezse depodaki son
+`games.ts` ve `movies.ts` kullanılır; `sync:movies` çıktısını bir kez commit'lemek filmler için de bu yedeği sağlar.
+
+Sunuculu bir yayında (ör. Vercel) arama canlıdır: `/api/games` ve `/api/movies` rotaları IGDB ve TMDB'ye sorar. Aynı üç
+anahtarı orada ortam değişkeni olarak tanımla.
+
+Ayarlar → Kullanım kılavuzu ve diğer bilgiler → Diğer bilgiler, IGDB ve TMDB'nin istediği kaynak bilgisini ve
+görsellerin geldiği yerleri gösterir.
 
 ## Proje yapısı
 
 ```
-app/                    Next.js giriş noktası ve tüm stiller (globals.css)
-components/
-  Console.tsx           Ekranlar arası geçiş, geri yığını, oyun açılış animasyonu
-  Overlays.tsx          Kontrol merkezi, Oluştur menüsü, ekran karartma, bağlantı açılış ekranı
-  screens/              Home, Pages (oyun, mağaza, profil, kupalar, kütüphane), Settings, Search, System (açılış, kullanıcılar, güç)
-  CoverArt.tsx          Paletten üretilen SVG kapak sanatı
-  Icons.tsx, ui.tsx     İkonlar ve ortak parçalar
-content/portfolio.ts    Elle yazılan içerik (CV, medya, bağlantılar)
-content/games.ts        IGDB'den üretilen oyunlar ve mağaza
-content/github.ts       GitHub'dan üretilen depolar
-scripts/sync-*.mjs      Bu iki dosyayı üreten senkron betikleri
-lib/
-  console.tsx           Ayarlar, kupalar, bildirimler (localStorage'a kaydedilir)
-  input.tsx             Klavye, fare, dokunmatik ve kumanda için tek girdi modeli
-  sound.ts              Web Audio ile sentezlenen sesler ve müzik
-  nav.ts, i18n.ts       Izgara odaklama ve çeviriler
+src/
+  app/                  Next.js giriş noktası, stiller (globals.css, apps.css, pages.css) ve arama rotaları (api/)
+  components/
+    Console.tsx         Ekranlar arası geçiş, geri yığını, çalışan oyun
+    Overlays.tsx        Kontrol merkezi, Oluştur menüsü, video oynatıcı
+    PageShell.tsx       Tam ekran sayfaların ortak çerçevesi
+    games/              Lumen Rush ve sıralaması
+    screens/            Ana ekran, mağaza, oyun sayfası, kütüphane, kupalar, ayarlar, arama, Game Base, medya…
+  content/              Oyunlar, logoları ve görselleri (art.ts), filmler, kupalar, arkadaşlar, profil resimleri
+  lib/                  Durum, girdi, ses, indirmeler, yakalamalar, çeviriler, IGDB ve TMDB erişimi
+scripts/                Veri senkronu ve tek dosyalık derleme
 ```
 
 ## Teknik notlar
 
-- **Girdi katmanları:** her ekran ve açılır pencere bir katman kaydeder; tuşları yalnızca en üstteki alır. Arama ekranı
-  katmanı yazı da alır, böylece aynı ekran hem ekran klavyesiyle hem fiziksel klavyeyle çalışır.
-- **Ses:** gezinme, seçim, açılış ve kupa sesleri, ayrıca arka plan müziği tamamen osilatör ve üretilmiş yankıyla yapılır.
-  Oyun temaları oyunun kimliğinden türetilen bir akorla çalar, yani her oyun her zaman aynı tınlar.
-- **Ölçek:** tüm boyutlar 16:9'a göre ayarlanan tek bir birimle (`--u`) verilir; arayüz TV gibi ölçeklenir,
-  "Büyük yazı" ayarı bu birimi büyütür. Telefonlar için ayrı ölçüler var.
-- **Kalıcılık:** ayarlar, kazanılan kupalar, son açılan oyunlar ve mağazadan alınanlar `localStorage`'da tutulur; depolama kapalıysa uygulama yine çalışır.
+- **Girdi katmanları:** her ekran ve pencere bir katman kaydeder; tuşları yalnızca en üstteki alır.
+- **Arka plan:** sistem ekranlarının ışık kumaşı WebGL ile noktalardan çizilir (`lib/threads.ts`); WebGL yoksa ekran düz siyah kalır.
+- **Ölçek:** ölçüler 16:9'a göre ayarlanan tek bir birimle (`--u`) verilir; "Büyük" yazı boyutu bu birimi büyütür. Telefonun ayrı ölçüleri var.
+- **Kalıcılık:** ayarlar, oyuncular ve ilerleme `localStorage`'da, yakalamalar IndexedDB'de durur. Hiçbiri cihazdan çıkmaz.
+- **Alınan oyunlar:** satın alınan ya da istek listesine eklenen her başlığın verisi saklanır; günlük senkron onu katalogdan düşürse bile kaybolmaz.
