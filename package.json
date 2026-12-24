@@ -1,5 +1,5 @@
 {
-  "name": "afu-ps5-showcase",
+  "name": "ps5-showcase",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,20 +9,20 @@
     "typecheck": "tsc --noEmit",
     "preview": "node scripts/build-preview.mjs",
     "sync:games": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sync-igdb.mjs",
+    "sync:art": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sync-art.mjs",
     "sync:movies": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sync-tmdb.mjs",
-    "sync:store":"node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sync-store.mjs",
-    "sync:github":"node scripts/sync-github.mjs"
+    "sync:store": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sync-store.mjs"
   },
   "dependencies": {
-    "next": "^16.3.7",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^22",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "esbuild": "^0.25.0",
-    "typescript": "^5"
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
   }
 }
